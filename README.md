@@ -1158,6 +1158,7 @@ p { margin: 0; }
 }
 .pdp__thumbs button:hover,
 .pdp__thumbs button.is-active { opacity: 1; border-color: var(--gold); }
+
 .pdp__thumbs img { width: 100%; height: 100%; object-fit: cover; }
 
 .pdp__info { display: grid; gap: 18px; }
@@ -1205,6 +1206,235 @@ p { margin: 0; }
 .reveal[data-d="1"] { transition-delay: 0.08s; }
 .reveal[data-d="2"] { transition-delay: 0.16s; }
 .reveal[data-d="3"] { transition-delay: 0.24s; }
+
+/* ============================================================
+   VIBRANT LAYER — aurora, falling petals, neon gold
+   ============================================================ */
+
+:root {
+  --ink: #06060e;
+  --ink-soft: #0a0917;
+  --surface: #12101f;
+  --surface-2: #171327;
+  --gold: #f1cf8d;
+  --gold-bright: #fff4d6;
+  --gold-deep: #c79a4a;
+  --magenta: #e14b8b;
+  --cyan: #4ad9e6;
+  --violet: #8b5cf6;
+  --line: rgba(241, 207, 141, 0.24);
+}
+
+html { background: #06060e; }
+body { background: transparent; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(30px);
+  background:
+    radial-gradient(34% 30% at 82% 8%, rgba(139, 92, 246, 0.48), transparent 62%),
+    radial-gradient(28% 26% at 6% 2%, rgba(225, 75, 139, 0.32), transparent 64%),
+    radial-gradient(32% 30% at 94% 72%, rgba(74, 217, 230, 0.20), transparent 68%),
+    radial-gradient(42% 34% at 20% 98%, rgba(241, 207, 141, 0.20), transparent 70%);
+  animation: auroraDrift 24s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDrift {
+  0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+  50% { transform: translate3d(3%, 2%, 0) scale(1.09); }
+  100% { transform: translate3d(-1%, 3%, 0) scale(1.03); }
+}
+
+.gold-text {
+  background: linear-gradient(100deg, var(--gold-deep), #fff4d6 26%, var(--gold) 50%, #efa9ff 72%, var(--gold-bright));
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 9s linear infinite;
+  filter: drop-shadow(0 0 22px rgba(241, 207, 141, 0.25));
+}
+
+@keyframes goldShimmer { to { background-position: 220% 0; } }
+
+.brand b { color: #fff8e8; text-shadow: 0 0 26px rgba(241, 207, 141, 0.5); }
+.brand span { color: var(--gold); text-shadow: 0 0 18px rgba(139, 92, 246, 0.5); }
+
+.site-header.is-stuck {
+  background: linear-gradient(180deg, rgba(6, 6, 14, 0.95), rgba(10, 7, 20, 0.8));
+  border-bottom-color: rgba(139, 92, 246, 0.4);
+  box-shadow: 0 20px 44px -30px rgba(139, 92, 246, 0.95);
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 34px -16px rgba(241, 207, 141, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 18%, rgba(255, 255, 255, 0.6) 50%, transparent 82%);
+  transform: translateX(-130%);
+  transition: transform 0.95s var(--ease);
+}
+
+.btn:hover::after { transform: translateX(130%); }
+.btn:hover { box-shadow: 0 18px 46px -14px rgba(241, 207, 141, 1), inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+
+.btn--ghost { box-shadow: none; backdrop-filter: blur(6px); }
+.btn--ghost:hover {
+  border-color: rgba(139, 92, 246, 0.8);
+  color: #fff;
+  background: linear-gradient(100deg, rgba(139, 92, 246, 0.24), rgba(225, 75, 139, 0.18));
+  box-shadow: 0 18px 44px -24px rgba(139, 92, 246, 1);
+}
+
+/* hero */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(360px 360px at var(--mx, 60%) var(--my, 42%), rgba(241, 207, 141, 0.16), transparent 70%);
+  transition: background 0.18s linear;
+}
+
+.hero::after {
+  content: "アニメ・アディクト";
+  position: absolute;
+  right: calc(var(--pad) + 18px);
+  top: 26%;
+  writing-mode: vertical-rl;
+  font-size: 0.74rem;
+  letter-spacing: 0.6em;
+  color: rgba(241, 207, 141, 0.4);
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__bg {
+  background:
+    radial-gradient(54% 48% at 80% 18%, rgba(139, 92, 246, 0.45), transparent 62%),
+    radial-gradient(38% 34% at 62% 6%, rgba(225, 75, 139, 0.28), transparent 66%),
+    radial-gradient(30% 28% at 24% 2%, rgba(74, 217, 230, 0.18), transparent 68%),
+    radial-gradient(46% 44% at 12% 22%, rgba(241, 207, 141, 0.22), transparent 66%),
+    radial-gradient(70% 60% at 50% 108%, rgba(6, 6, 14, 0.96), #06060e 72%),
+    linear-gradient(180deg, #0d0a19, #080612 58%, #06060e);
+}
+
+.hero__rings::before {
+  border-color: rgba(241, 207, 141, 0.22);
+  box-shadow: 0 0 90px -20px rgba(139, 92, 246, 0.55);
+}
+.hero__rings::after { border-color: rgba(225, 75, 139, 0.22); }
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 300;
+  background: linear-gradient(100deg, #ffd9ec 0%, var(--magenta) 26%, var(--violet) 56%, var(--cyan) 82%, var(--gold-bright) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heroShine 12s ease-in-out infinite alternate;
+  filter: drop-shadow(0 6px 34px rgba(139, 92, 246, 0.45));
+}
+
+@keyframes heroShine {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
+}
+
+.petal {
+  position: absolute;
+  top: -6%;
+  display: block;
+  border-radius: 62% 4% 62% 4%;
+  background: radial-gradient(circle at 32% 28%, #ffe3f1, var(--magenta) 58%, #b2327f);
+  box-shadow: 0 0 12px rgba(225, 75, 139, 0.55);
+  z-index: -1;
+  pointer-events: none;
+  animation-name: petalFall, petalSway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+
+@keyframes petalFall {
+  to { transform: translate3d(var(--drift, 40px), 118vh, 0) rotate(620deg); }
+}
+
+@keyframes petalSway {
+  from { margin-left: -18px; }
+  to { margin-left: 24px; }
+}
+
+/* marquee */
+.marquee {
+  border-block-color: rgba(139, 92, 246, 0.35);
+  background: linear-gradient(90deg, rgba(225, 75, 139, 0.14), rgba(139, 92, 246, 0.16), rgba(74, 217, 230, 0.12));
+}
+.marquee__track span { color: rgba(255, 246, 226, 0.85); }
+.marquee__track span::after { background: var(--magenta); box-shadow: 0 0 12px var(--magenta); }
+
+/* categories */
+.cat-card { background: linear-gradient(180deg, rgba(20, 17, 36, 0.92), rgba(8, 7, 16, 0.96)); }
+.cat-card::before {
+  background: linear-gradient(180deg, transparent, rgba(139, 92, 246, 0.22) 48%, rgba(225, 75, 139, 0.2));
+}
+.cat-card:hover {
+  box-shadow: inset 0 0 0 1px rgba(241, 207, 141, 0.35), 0 34px 66px -44px rgba(139, 92, 246, 1);
+}
+.cat-card h3 { text-shadow: 0 0 26px rgba(139, 92, 246, 0.45); }
+
+/* products */
+.product-card {
+  background: linear-gradient(180deg, rgba(20, 17, 36, 0.88), rgba(8, 7, 16, 0.96));
+  transition: border-color 0.5s var(--ease), transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.product-card:hover {
+  border-color: rgba(241, 207, 141, 0.55);
+  transform: translateY(-6px);
+  box-shadow: 0 38px 76px -44px rgba(139, 92, 246, 1), 0 0 0 1px rgba(241, 207, 141, 0.16);
+}
+.product-card__media { background: radial-gradient(120% 100% at 50% 0%, #221a3d, #0a0814); }
+
+/* scene */
+.scene {
+  box-shadow: inset 0 0 120px rgba(139, 92, 246, 0.22), 0 44px 96px -60px rgba(225, 75, 139, 0.85);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+.scene__glow {
+  background:
+    radial-gradient(58% 44% at 50% 8%, rgba(241, 207, 141, 0.3), transparent 70%),
+    radial-gradient(44% 40% at 84% 22%, rgba(139, 92, 246, 0.34), transparent 72%),
+    radial-gradient(40% 36% at 14% 30%, rgba(225, 75, 139, 0.22), transparent 72%);
+}
+.scene__pedestal { box-shadow: 0 18px 42px -12px rgba(241, 207, 141, 0.42); }
+
+/* cta band */
+.cta-band {
+  border-block-color: rgba(139, 92, 246, 0.4);
+  background:
+    radial-gradient(60% 120% at 18% 0%, rgba(225, 75, 139, 0.22), transparent 70%),
+    radial-gradient(70% 140% at 82% 10%, rgba(74, 217, 230, 0.16), transparent 70%),
+    radial-gradient(70% 140% at 50% 0%, rgba(139, 92, 246, 0.26), transparent 72%),
+    linear-gradient(180deg, #100c20, #06060e);
+}
+
+.site-footer {
+  background: linear-gradient(180deg, #0a0817, #05050c);
+  border-top-color: rgba(139, 92, 246, 0.35);
+}
 
 /* ---------- responsive ---------- */
 
@@ -1476,8 +1706,8 @@ p { margin: 0; }
       <div class="footer-col">
         <h4>Follow</h4>
         <ul>
-          <li><a data-ig href="#">Instagram</a></li>
-          <li><a id="footerEmail" href="#">Email</a></li>
+          <li><a data-ig data-ig-handle href="#">Instagram</a></li>
+          <li><a data-ig href="#">Message the shop</a></li>
         </ul>
       </div>
     </div>
@@ -1505,7 +1735,7 @@ p { margin: 0; }
 /* ============================================================
    ANIME ADDICTS — everything in one file
    ------------------------------------------------------------
-   ① STORE    → your names, Instagram, WhatsApp, currency.
+   ① STORE    → store name, Instagram handle, currency.
    ② PRODUCTS → add one block per product (example below).
 
    Product fields:
@@ -1526,9 +1756,7 @@ p { margin: 0; }
 const STORE = {
   name: "Anime Addicts",
   tagline: "Curated anime collectibles for the devoted.",
-  instagram: "animeaddicts",          /* WITHOUT the @ */
-  whatsapp: "",                        /* e.g. "96170123456" — leave "" to hide */
-  email: "hello@animeaddicts.store",
+  instagram: "anime_addictsss",        /* the store account — WITHOUT the @ */
   currencySymbol: "$",
   categories: [
     { id: "figures", name: "Figures", note: "Scale statues & limited pieces" },
@@ -1573,9 +1801,8 @@ const PRODUCTS = [
   const findProduct = (id) => PRODUCTS.find((p) => p && String(p.id) === String(id));
   const initial = (name) => esc(String(name || "?").trim().charAt(0).toUpperCase());
 
-  const IG = String(STORE.instagram || "animeaddicts").replace(/^@/, "");
+  const IG = String(STORE.instagram || "anime_addictsss").replace(/^@/, "");
   const IG_DM = "https://ig.me/m/" + IG;
-  const WA = String(STORE.whatsapp || "").replace(/\D/g, "");
   const CART_KEY = "animeaddicts_cart";
 
   /* ---------- storefront chrome ---------- */
@@ -1588,8 +1815,6 @@ const PRODUCTS = [
   $("#footerCats").innerHTML = '<li><a href="#/shop">All pieces</a></li>' +
     STORE.categories.map((c) =>
       `<li><a href="#/shop?category=${encodeURIComponent(c.id)}">${esc(c.name)}</a></li>`).join("");
-  $("#footerEmail").href = "mailto:" + STORE.email;
-  $("#footerEmail").textContent = STORE.email;
   $("#footerCopy").textContent = "© " + new Date().getFullYear() + " " + STORE.name + ". All rights reserved.";
 
   /* ---------- cart ---------- */
@@ -1692,7 +1917,6 @@ const PRODUCTS = [
     foot.innerHTML = `
       <div class="cart-total"><span>Total</span><strong>${money(cartTotal())}</strong></div>
       <button class="btn btn--wide" id="checkoutBtn">Complete order on Instagram</button>
-      ${WA ? `<a class="btn btn--ghost btn--wide" href="https://wa.me/${WA}" target="_blank" rel="noopener">Order on WhatsApp</a>` : ""}
       <p class="cart-note">Shipping is calculated in the DM. Your order summary is copied automatically — paste it in the chat and we confirm stock and delivery within a few hours.</p>`;
   }
 
@@ -2050,6 +2274,32 @@ const PRODUCTS = [
   });
 
   window.addEventListener("hashchange", router);
+
+  /* ---------- hero life: petals + gold spotlight ---------- */
+  const hero = $(".hero");
+  if (hero) {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 18; i++) {
+      const size = 6 + Math.random() * 10;
+      const petal = document.createElement("i");
+      petal.className = "petal";
+      petal.style.left = (Math.random() * 100).toFixed(2) + "%";
+      petal.style.width = size.toFixed(1) + "px";
+      petal.style.height = size.toFixed(1) + "px";
+      petal.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+      petal.style.setProperty("--drift", (Math.random() * 220 - 90).toFixed(0) + "px");
+      petal.style.animationDuration = (13 + Math.random() * 13).toFixed(1) + "s, " + (3 + Math.random() * 3).toFixed(1) + "s";
+      petal.style.animationDelay = "-" + (Math.random() * 22).toFixed(1) + "s, 0s";
+      frag.appendChild(petal);
+    }
+    hero.appendChild(frag);
+
+    hero.addEventListener("pointermove", (e) => {
+      const box = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", (e.clientX - box.left) + "px");
+      hero.style.setProperty("--my", (e.clientY - box.top) + "px");
+    }, { passive: true });
+  }
 
   /* ---------- boot ---------- */
   renderCategories();
